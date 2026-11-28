@@ -4,14 +4,14 @@
 
 **Metroid Prime 3: Corruption for [Archipelago](https://archipelago.gg).**
 
-> **Beta available:** [**Prime3AP 0.4.0 (beta)**](https://github.com/junkx420/Prime3AP/releases/tag/v0.4.0) is the
+> **Beta available:** [**Prime3AP 0.4.1 (beta)**](https://github.com/junkx420/Prime3AP/releases/tag/v0.4.1) is the
 > current beta. Expect rough edges; see
-> [known limitations](docs/INSTALL.md#8-known-limitations-040) and report problems in the
+> [known limitations](docs/INSTALL.md#8-known-limitations-041) and report problems in the
 > [issues](https://github.com/junkx420/Prime3AP/issues).
 
 ## What you get
 
-Download from the [v0.4.0 release](https://github.com/junkx420/Prime3AP/releases/tag/v0.4.0):
+Download from the [v0.4.1 release](https://github.com/junkx420/Prime3AP/releases/tag/v0.4.1):
 
 | File | What it is |
 |---|---|
@@ -39,7 +39,7 @@ Full guide with troubleshooting: **[docs/INSTALL.md](docs/INSTALL.md)**.
 Wii PAL (**RM3P01**) and NTSC-U (**RM3E01**) Rev 0 on **Dolphin** or **PrimeHack**. PAL applies Deflicker by default.
 NTSC-U applies MP3Update and Deflicker by default.
 
-Universal Tracker v0.3.8 can track a slot from seed data with the v0.4.0 APWorld installed.
+Universal Tracker v0.3.8 can track a slot from seed data with the v0.4.0 APWorld or newer installed.
 [Tracker setup](docs/INSTALL.md#universal-tracker)
 
 ## No game files

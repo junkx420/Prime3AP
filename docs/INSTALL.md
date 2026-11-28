@@ -1,6 +1,6 @@
 # Installing and playing Prime3AP
 
-Metroid Prime 3: Corruption for [Archipelago](https://archipelago.gg), version 0.4.0 (beta).
+Metroid Prime 3: Corruption for [Archipelago](https://archipelago.gg), version 0.4.1 (beta).
 
 ## 1. Requirements
 
@@ -110,9 +110,15 @@ Useful client commands: `/seed` (result of the seed ID check), `/inventory` (wha
 `/seedwarn on|off` (Leviathan seed warning),
 `/missing`, `/received`, `!hint <item>`.
 
+### Energy Tanks
+
+A new Energy Tank delivered while the client is connected and you are in game refills your energy once. Starting items,
+tanks restored after loading an older save, and tanks that arrived while the client was closed or disconnected, or while
+you were in a menu or loading, are granted without a refill.
+
 ### Universal Tracker
 
-With Universal Tracker v0.3.8 and the v0.4.0 APWorld installed, connect the tracker to your server and slot.
+With Universal Tracker v0.3.8 and the v0.4.0 APWorld or newer installed, connect the tracker to your server and slot.
 The tracker reads starting items, tricks, extra starting inventory and location exclusions from seed data.
 Older seeds use the available settings with defaults for missing values. [Compatibility](https://github.com/junkx420/corruptovania/blob/archipelago/docs/AP_OPTIONS.md#universal-tracker)
 
@@ -128,11 +134,11 @@ Older seeds use the available settings with defaults for missing values. [Compat
 | Patching fails with a disk error | Free about 10 GB on the drive of your temp folder and of the `.apmp3`. |
 | Client says "WRONG ISO" or "NOT AN AP ISO", nothing is sent | Boot the ISO that was built from **your** `.apmp3`. Each seed and slot has its own ISO. |
 | Client does not find the game | Start the game in Dolphin/PrimeHack first. Only one emulator may run. |
-| A received Energy Tank is empty | Known limitation: save at your ship or collect energy to refill it. |
+| A received Energy Tank is empty | Expected in the cases without a refill ([Energy Tanks](#energy-tanks)): save at your ship or collect energy. |
 | A collected pickup was not sent | Rare (see limitations). Leave the room and come back; if it is still missing, ask the host to use `/send_location <your name> <location>`. |
 | Something else | Logs are in `logs` in your Archipelago folder: `MetroidPrime3Patch_*.txt` (patching) and `MetroidPrime3Client_*.txt` (client). Open an [issue](https://github.com/junkx420/Prime3AP/issues) with them. |
 
-## 8. Known limitations (0.4.0)
+## 8. Known limitations (0.4.1)
 
 - **Windows only for patching.** NTSC-J and Metroid Prime Trilogy are unsupported. PAL gets Deflicker only.
 - **Leviathan cores:** only enter a Leviathan seed's core when you have the item you need to get out again, or you are
@@ -144,7 +150,8 @@ Older seeds use the available settings with defaults for missing values. [Compat
   seed bomb and then going back to SkyTown Elysia Main crashed the game in testing. If it happens, reload your save.
 - **Several copies of a world's location flags:** the game keeps more than one copy of the flag block per world. The
   client checks all of them; in testing no pickup was lost, but a missed pickup cannot be ruled out yet.
-- Received Energy Tanks are not refilled (see Troubleshooting).
+- **Energy Tank refill:** the client does not remember deliveries across restarts. Not yet tested live: the other
+  regional patch settings, several tanks in one delivery, and a delivery during death or Hypermode.
 - Pickups of other players all look the same ("Archipelago Item", Energy Cell model); there is no per-item text yet.
 - The starting location is fixed at Docking Bay 5. DeathLink is unavailable.
 - Default options request early Screw Attack. Small starts use a local opening chain.
