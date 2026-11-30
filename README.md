@@ -4,14 +4,14 @@
 
 **Metroid Prime 3: Corruption for [Archipelago](https://archipelago.gg).**
 
-> **Beta available:** [**Prime3AP 0.4.1 (beta)**](https://github.com/junkx420/Prime3AP/releases/tag/v0.4.1) is the
+> **Beta available:** [**Prime3AP 0.4.2 (beta)**](https://github.com/junkx420/Prime3AP/releases/tag/v0.4.2) is the
 > current beta. Expect rough edges; see
-> [known limitations](docs/INSTALL.md#8-known-limitations-041) and report problems in the
+> [known limitations](docs/INSTALL.md#8-known-limitations-042) and report problems in the
 > [issues](https://github.com/junkx420/Prime3AP/issues).
 
 ## What you get
 
-Download from the [v0.4.1 release](https://github.com/junkx420/Prime3AP/releases/tag/v0.4.1):
+Download from the [v0.4.2 release](https://github.com/junkx420/Prime3AP/releases/tag/v0.4.2):
 
 | File | What it is |
 |---|---|
