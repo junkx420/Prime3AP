@@ -9,6 +9,16 @@
 > [known limitations](docs/INSTALL.md#8-known-limitations-042) and report problems in the
 > [issues](https://github.com/junkx420/Prime3AP/issues).
 
+## About this project
+
+Prime3AP is a stopgap. I'm a hobbyist, not a seasoned modder, and a large part of this project is built with AI
+assistance; I test every release in game myself and use it to learn. Credits for the work it builds on are listed
+under [Credits](#credits).
+
+As soon as there is a proper Archipelago integration for Metroid Prime 3 by people from the Prime modding and
+randomizer community, I will point to it here and archive this repository. Existing releases will stay downloadable
+so that running games are not affected.
+
 ## What you get
 
 Download from the [v0.4.2 release](https://github.com/junkx420/Prime3AP/releases/tag/v0.4.2):
