@@ -102,7 +102,8 @@ to keep the original PAL filter or skip both NTSC-U patches, then reopen the `.a
    `/connect <address:port>` (for example `/connect archipelago.gg:38281`), then your slot name.
 3. Start a new game. The client sends every pickup you collect and gives you every item you receive.
 
-The order of emulator and client does not matter; the client reconnects to the emulator every few seconds. The client
+The order of emulator and client does not matter; the client reconnects to the emulator every few seconds. If you use
+PrimeHack and the client keeps saying "Dolphin/PrimeHack not found", see [Troubleshooting](#7-troubleshooting). The client
 only works when the running ISO belongs to the connected slot (seed ID check): if it says **WRONG ISO** or **NOT AN AP
 ISO**, you booted the ISO of another seed or slot, or the original.
 
@@ -134,6 +135,8 @@ Older seeds use the available settings with defaults for missing values. [Compat
 | Patching fails with a disk error | Free about 10 GB on the drive of your temp folder and of the `.apmp3`. |
 | Client says "WRONG ISO" or "NOT AN AP ISO", nothing is sent | Boot the ISO that was built from **your** `.apmp3`. Each seed and slot has its own ISO. |
 | Client does not find the game | Start the game in Dolphin/PrimeHack first. Only one emulator may run. |
+| Client says "Dolphin/PrimeHack not found" while PrimeHack runs | PrimeHack 1.0.9 is called `PrimeHack.exe`, and the client of this release only finds `Dolphin.exe`. Close PrimeHack and the client, rename `PrimeHack.exe` to `Dolphin.exe` in the PrimeHack folder (your settings and saves stay), start it and the client again. A later client update finds `PrimeHack.exe` by itself. |
+| Client says "... this client session looks for ..." | You switched between Dolphin and PrimeHack while the client was running. Close the client and start it again. |
 | A received Energy Tank is empty | Possible if the refill was interrupted ([Energy Tanks](#energy-tanks)): save at your ship or collect energy. |
 | A collected pickup was not sent | Rare (see limitations). Leave the room and come back; if it is still missing, ask the host to use `/send_location <your name> <location>`. |
 | Something else | Logs are in `logs` in your Archipelago folder: `MetroidPrime3Patch_*.txt` (patching) and `MetroidPrime3Client_*.txt` (client). Open an [issue](https://github.com/junkx420/Prime3AP/issues) with them. |
