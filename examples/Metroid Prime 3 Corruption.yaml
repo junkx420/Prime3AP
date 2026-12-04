@@ -9,7 +9,7 @@ game: 'Metroid Prime 3: Corruption'
 requires:
   version: 0.6.8              # Archipelago version
   game:
-    'Metroid Prime 3: Corruption': 0.4.0   # world version (metroidprime3.apworld)
+    'Metroid Prime 3: Corruption': 0.5.0   # world version (metroidprime3.apworld)
 
 'Metroid Prime 3: Corruption':
   # Keep any subset of these four items. Power Beam, Combat Visor and Scan Visor are always kept.
@@ -18,6 +18,12 @@ requires:
   starting_items: ['Charge Beam', 'Space Jump Boots', 'Morph Ball', 'Morph Ball Bombs']
   trick_level: 'off'
   trick_overrides: {}
+  # EXPERIMENTAL. When you die, everyone with Death Link dies, and the other way round. Applied only in
+  # normal play; dropped in menus, pause, scan text, cutscenes, the ship cockpit, while loading and on Phaaze.
+  death_link: false
+  # EXPERIMENTAL. Pickups holding items of other players are colored by importance: violet-magenta = progression,
+  # pale gray-teal = useful, gray = filler and traps. Your own items keep their real look.
+  colored_archipelago_items: false
   progression_balancing: normal   # 0-99, "normal" = 50
   accessibility: full             # full: every location reachable; minimal: only the goal
   local_items: []

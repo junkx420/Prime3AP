@@ -1,6 +1,6 @@
 # Installing and playing Prime3AP
 
-Metroid Prime 3: Corruption for [Archipelago](https://archipelago.gg), version 0.4.2 (beta).
+Metroid Prime 3: Corruption for [Archipelago](https://archipelago.gg), version 0.5.0 (beta).
 
 ## 1. Requirements
 
@@ -23,7 +23,8 @@ How to check the game ID of your ISO: in Dolphin, right-click the game → Prope
    `custom_worlds` inside your Archipelago folder.
 3. Restart the Archipelago Launcher. "Metroid Prime 3 Client" now appears in the launcher.
 
-To update, install the new `.apworld` the same way (it replaces the old one).
+To update, install the new `.apworld` the same way (it replaces the old one). Version 0.5.0 uses a new tools
+package (v0.5.0) because the patcher changed; it is downloaded the first time you open an `.apmp3` with 0.5.0.
 
 ## 3. Create your player YAML
 
@@ -41,11 +42,16 @@ requires:
   starting_items: ['Charge Beam', 'Space Jump Boots', 'Morph Ball', 'Morph Ball Bombs']
   trick_level: 'off'
   trick_overrides: {}
+  death_link: false
+  colored_archipelago_items: false
 ```
 
 Remove items from `starting_items` to shuffle them into the pool. Small starts get a local opening chain.
 Leave `trick_level: 'off'` and `trick_overrides: {}` when learning the game. Even `beginner` can require
 techniques to reach important items. [Player options](https://github.com/junkx420/corruptovania/blob/archipelago/docs/AP_OPTIONS.md)
+
+Two experimental options are off by default: `death_link` ([DeathLink](#deathlink-experimental)) and
+`colored_archipelago_items` ([Colored Archipelago items](#colored-archipelago-items-experimental)).
 
 
 
@@ -75,12 +81,12 @@ launcher, choose **Open Patch** and select the `.apmp3`.
    `host.yaml` (`metroidprime3_options` → `iso_file`).
 2. **First time only:** the patch tools (MP3Randomizer, nodtool, wit, HDiffPatch and patch data) are downloaded from this repository's release,
    checked against a fixed SHA-256 and stored in `metroidprime3_tools` inside your Archipelago folder. The patch window
-   shows the progress.
+   shows the progress. Version 0.5.0 uses a new tools package (v0.5.0) and downloads it once.
 3. The patch window displays progress. The patched ISO is written next to the `.apmp3`, with the same
    name and the extension `.iso`. Your original ISO is not changed.
 4. The **Metroid Prime 3 Client** starts. If the `.apmp3` came from archipelago.gg, it already knows the server.
 
-Opening the same `.apmp3` again skips patching (the ISO already has the right seed ID) and only starts the client.
+Opening the same `.apmp3` again skips patching (the ISO already has the right seed ID and DeathLink setting) and only starts the client.
 
 Optional `host.yaml` settings:
 
@@ -117,6 +123,29 @@ Whenever the client grants an Energy Tank or restores a missing one, it refills 
 restored after loading an older save or savestate, and tanks that arrived while the client was closed or disconnected.
 If the refill is interrupted after the tank was written, the tank stays but your energy is not refilled.
 
+### DeathLink (experimental)
+
+Set `death_link: true` in your YAML. When you die, everyone with Death Link dies, and the other way round.
+
+- Everyone who generates or patches needs world version 0.5.0 or later. Older versions do not know the option, and
+  their patch tool refuses a DeathLink `.apmp3` with `unknown keys: ['death_link']`.
+- After installing the new `.apworld`, open the `.apmp3` again so that the ISO is built with the DeathLink change.
+  Savestates made with an ISO without it do not work: the client reports DeathLink is off and does nothing until you
+  load a save or a savestate of the new ISO.
+- Supported: PAL RM3P01 and NTSC-U RM3E01 Rev 0.
+- A received death only kills you while you control Samus in normal play. In pause, menus, scan text, cutscenes, the
+  ship cockpit, while loading and on Phaaze it is dropped and not made up for later. PrimeHack's Invulnerability does
+  not protect you from it.
+- Your own deaths are sent only while the client is connected to the server and to the game, never later.
+- Do not fast-forward while DeathLink is on. Above twice the normal speed the client disarms DeathLink: nothing is sent
+  and received deaths are dropped.
+
+### Colored Archipelago items (experimental)
+
+Set `colored_archipelago_items: true` in your YAML. Pickups holding items of other players are colored by importance:
+violet-magenta = progression, pale gray-teal = useful, gray = filler and traps. Your own items keep their real look.
+Like DeathLink, this needs world version 0.5.0 for everyone who generates or patches.
+
 ### Universal Tracker
 
 With Universal Tracker v0.3.8 and the v0.4.0 APWorld or newer installed, connect the tracker to your server and slot.
@@ -127,7 +156,7 @@ Older seeds use the available settings with defaults for missing values. [Compat
 
 | Problem | What to do |
 |---|---|
-| "Could not download the patch tools" (no internet, firewall) | Download `metroidprime3-tools-win.zip` from the [release page](https://github.com/junkx420/Prime3AP/releases/tag/v0.4.0) on any PC. Put the ZIP **as it is** (not extracted) into `metroidprime3_tools` in your Archipelago folder (create the folder) and open the `.apmp3` again. Or extract it anywhere and set `tools_folder` in `host.yaml` to that folder. |
+| "Could not download the patch tools" (no internet, firewall) | Download `metroidprime3-tools-win.zip` from the [release page](https://github.com/junkx420/Prime3AP/releases/tag/v0.5.0) on any PC. Put the ZIP **as it is** (not extracted) into `metroidprime3_tools` in your Archipelago folder (create the folder) and open the `.apmp3` again. Or extract it anywhere and set `tools_folder` in `host.yaml` to that folder. If `tools_folder` points to the tools of an older version, extract the v0.5.0 ZIP and point it there. |
 | "... has SHA-256 ..., expected ..." | The ZIP is damaged or not the one of this version. Delete it and download it again from the release page. |
 | "nodtool.exe failed ... a DLL is missing" | Install the Microsoft Visual C++ 2015-2022 Redistributable (links in section 1). |
 | "game ID ... is not Metroid Prime 3: Corruption" or "... untested" | Use a clean Wii PAL RM3P01 or NTSC-U RM3E01 Rev 0 image. Set `iso_file` in `host.yaml` to the right file. |
@@ -135,13 +164,13 @@ Older seeds use the available settings with defaults for missing values. [Compat
 | Patching fails with a disk error | Free about 10 GB on the drive of your temp folder and of the `.apmp3`. |
 | Client says "WRONG ISO" or "NOT AN AP ISO", nothing is sent | Boot the ISO that was built from **your** `.apmp3`. Each seed and slot has its own ISO. |
 | Client does not find the game | Start the game in Dolphin/PrimeHack first. Only one emulator may run. |
-| Client says "Dolphin/PrimeHack not found" while PrimeHack runs | PrimeHack 1.0.9 is called `PrimeHack.exe`, and the client of this release only finds `Dolphin.exe`. Close PrimeHack and the client, rename `PrimeHack.exe` to `Dolphin.exe` in the PrimeHack folder (your settings and saves stay), start it and the client again. A later client update finds `PrimeHack.exe` by itself. |
+| Client says "Dolphin/PrimeHack not found" while PrimeHack runs | The client of 0.5.0 finds PrimeHack started as `PrimeHack.exe` by itself; clients before 0.5.0 only find `Dolphin.exe`. Install the 0.5.0 `.apworld` and start the client again. With an older client: close PrimeHack and the client, rename `PrimeHack.exe` to `Dolphin.exe` in the PrimeHack folder (your settings and saves stay), start it and the client again. |
 | Client says "... this client session looks for ..." | You switched between Dolphin and PrimeHack while the client was running. Close the client and start it again. |
 | A received Energy Tank is empty | Possible if the refill was interrupted ([Energy Tanks](#energy-tanks)): save at your ship or collect energy. |
 | A collected pickup was not sent | Rare (see limitations). Leave the room and come back; if it is still missing, ask the host to use `/send_location <your name> <location>`. |
 | Something else | Logs are in `logs` in your Archipelago folder: `MetroidPrime3Patch_*.txt` (patching) and `MetroidPrime3Client_*.txt` (client). Open an [issue](https://github.com/junkx420/Prime3AP/issues) with them. |
 
-## 8. Known limitations (0.4.2)
+## 8. Known limitations (0.5.0)
 
 - **Windows only for patching.** NTSC-J and Metroid Prime Trilogy are unsupported. PAL gets Deflicker only.
 - **Leviathan cores:** only enter a Leviathan seed's core when you have the item you need to get out again, or you are
@@ -155,8 +184,11 @@ Older seeds use the available settings with defaults for missing values. [Compat
   client checks all of them; in testing no pickup was lost, but a missed pickup cannot be ruled out yet.
 - **Energy Tank refill:** an interruption right after the tank was written can skip the refill. Not yet tested live: the other
   regional patch settings, several tanks in one delivery, and a delivery during death or Hypermode.
-- Pickups of other players all look the same ("Archipelago Item", Energy Cell model); there is no per-item text yet.
-- The starting location is fixed at Docking Bay 5. DeathLink is unavailable.
+- **DeathLink and colored items are experimental.** Both are off by default. Colored items only change pickups of
+  other players' items.
+- Pickups of other players all look the same ("Archipelago Item", Energy Cell model); colored items only add their
+  importance. There is no per-item text yet.
+- The starting location is fixed at Docking Bay 5.
 - Default options request early Screw Attack. Small starts use a local opening chain.
 
 ## 9. Licences and sources

@@ -4,9 +4,9 @@
 
 **Metroid Prime 3: Corruption for [Archipelago](https://archipelago.gg).**
 
-> **Beta available:** [**Prime3AP 0.4.2 (beta)**](https://github.com/junkx420/Prime3AP/releases/tag/v0.4.2) is the
+> **Beta available:** [**Prime3AP 0.5.0 (beta)**](https://github.com/junkx420/Prime3AP/releases/tag/v0.5.0) is the
 > current beta. Expect rough edges; see
-> [known limitations](docs/INSTALL.md#8-known-limitations-042) and report problems in the
+> [known limitations](docs/INSTALL.md#8-known-limitations-050) and report problems in the
 > [issues](https://github.com/junkx420/Prime3AP/issues).
 
 ## About this project
@@ -21,7 +21,7 @@ so that running games are not affected.
 
 ## What you get
 
-Download from the [v0.4.2 release](https://github.com/junkx420/Prime3AP/releases/tag/v0.4.2):
+Download from the [v0.5.0 release](https://github.com/junkx420/Prime3AP/releases/tag/v0.5.0):
 
 | File | What it is |
 |---|---|
@@ -30,6 +30,10 @@ Download from the [v0.4.2 release](https://github.com/junkx420/Prime3AP/releases
 | `metroidprime3-tools-win.zip` | Patch tools (MP3Randomizer, nodtool, wit, HDiffPatch and patch data). **You do not need to download it**: the patch tool fetches it automatically the first time. Only for offline installs. |
 | `wiimms-iso-tools-r8638-src.tar.gz`, `cygwin-3.1.7-1-src.tar.xz` | Source code of the GPL/LGPL programs in the tools ZIP (wit, Cygwin). Not needed to play. |
 | `SHA256SUMS.txt` | SHA-256 checksums of the files above. |
+
+New in 0.5.0, both experimental and off by default: [DeathLink](docs/INSTALL.md#deathlink-experimental)
+(`death_link`) and [colored Archipelago items](docs/INSTALL.md#colored-archipelago-items-experimental)
+(`colored_archipelago_items`). The client also finds PrimeHack started as `PrimeHack.exe`.
 
 ## Quick start
 
@@ -47,7 +51,8 @@ Full guide with troubleshooting: **[docs/INSTALL.md](docs/INSTALL.md)**.
 ## Supported versions
 
 Wii PAL (**RM3P01**) and NTSC-U (**RM3E01**) Rev 0 on **Dolphin** or **PrimeHack**. PAL applies Deflicker by default.
-NTSC-U applies MP3Update and Deflicker by default.
+NTSC-U applies MP3Update and Deflicker by default. DeathLink (experimental, opt-in) supports both
+regions. Seeds with DeathLink or colored items need world version 0.5.0 for everyone who generates or patches.
 
 Universal Tracker v0.3.8 can track a slot from seed data with the v0.4.0 APWorld or newer installed.
 [Tracker setup](docs/INSTALL.md#universal-tracker)
